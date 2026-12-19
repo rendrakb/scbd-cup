@@ -146,9 +146,17 @@ function weddingSVG() {
     Ws = Math.max(...T.map((l) => l.bb.x2 - l.bb.x1));
   const capSz = 0.3,
     capH = capSz * 0.716,
-    capGap = 0.32;
-  const k = Math.min((4.5 - capH - capGap) / Hs, mw / Ws),
-    total = capH + capGap + Hs * k,
+    capGap = 0.32,
+    dateValue = $("date").value,
+    dateText = dateValue ? dateValue.split("-").reverse().join(".") : "",
+    dateGap = dateText ? 0.2 : 0,
+    dateH = dateText ? capH : 0,
+    maxTextHeight = 4.8;
+  const k = Math.min(
+      (maxTextHeight - capH - capGap - dateH - dateGap) / Hs,
+      mw / Ws,
+    ),
+    total = capH + capGap + Hs * k + dateGap + dateH,
     top = 2.5 - total / 2;
   let names = "";
   T.forEach((l) => {
@@ -160,6 +168,10 @@ function weddingSVG() {
   let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="20cm" height="5cm" viewBox="0 0 20 5"><g fill="${ink}">`;
   svg += `<path transform="translate(${(5 - cap.w / 2).toFixed(4)} ${(top + capH).toFixed(4)}) scale(${cap.k})" d="${cap.d}"/>`;
   svg += `<path transform="translate(5 ${(top + capH + capGap).toFixed(4)}) scale(${k})" d="${names}"/>`;
+  if (dateText) {
+    const date = spaced(sansR, dateText, capSz, capSz * 0.5);
+    svg += `<path transform="translate(${(5 - date.w / 2).toFixed(4)} ${(top + capH + capGap + Hs * k + dateGap + dateH).toFixed(4)}) scale(${date.k})" d="${date.d}"/>`;
+  }
   // logo side at x=15
   const lh = 3,
     lw = lh * logo.r,
