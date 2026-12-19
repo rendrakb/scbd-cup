@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SCBD Cup Mockup</title>
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <header>
+      SCBD Cup Mockup <span>· print area 5 × 20 cm · cup 9.5 cm</span>
+    </header>
+    <main>
+      <div class="card">
+        <div class="tabs">
+          <button id="tW" class="on">Wedding / event</button
+          ><button id="tU">Upload SVG</button>
+        </div>
+        <div id="pW">
+          <label>Caption (Arial, wide kerning)</label
+          ><input type="text" id="cap" value="The Wedding of" />
+          <div class="row">
+            <div>
+              <label>Name 1</label><input type="text" id="n1" value="Anisa" />
+            </div>
+            <div>
+              <label>Name 2</label><input type="text" id="n2" value="Fian" />
+            </div>
+          </div>
+          <label>Font style</label
+          ><select id="font"></select>
+          <label
+            >Max text width: <b id="vW">8</b> cm
+            <small>(height is capped at 4.5 cm)</small></label
+          ><input type="range" id="mw" min="3" max="12" step="0.5" value="8" />
+          <label>Side text (under logo)</label
+          ><input type="text" id="sub" value="EVENT SERVICE" />
+        </div>
+        <div id="pU" class="hide">
+          <label>SVG / PNG sized 5 × 20 cm (4:1)</label
+          ><input type="file" id="file" accept=".svg,image/svg+xml,image/png" />
+          <small id="asp"></small>
+        </div>
+        <label>Ink color</label><input type="color" id="ink" value="#2a2b74" />
+        <label>Drink color</label
+        ><input type="color" id="drink" value="#c18a55" />
+        <label>Rotate cup: <b id="vR">0</b> cm</label
+        ><input type="range" id="rot" min="0" max="20" step="0.5" value="0" />
+        <div style="display: grid; gap: 8px; margin-top: 14px">
+          <button id="dZ" class="pri">Download ZIP (SVG + PNG 600 dpi)</button
+          ><button id="dM">Download mockup PNG</button>
+        </div>
+        <p>
+          <small
+            >ZIP: vector SVG with text converted to outlines (20 × 5 cm) +
+            transparent PNG at 600 dpi (4724 × 1181 px).</small
+          >
+        </p>
+      </div>
+      <div>
+        <div class="card">
+          <canvas id="mock" width="3200" height="1000"></canvas>
+        </div>
+        <div class="card" style="margin-top: 16px">
+          <h3>Flat print area (20 × 5 cm)</h3>
+          <canvas id="flat" width="2000" height="500"></canvas>
+        </div>
+      </div>
+    </main>
+    <script src="js/opentype.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
